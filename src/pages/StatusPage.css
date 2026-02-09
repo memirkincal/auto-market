@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css?family=Audiowide&display=swap');
+
+:root {
+    --status-primary: #ff005d;
+    /* Default Red */
+    --status-bg-stop: #12000b;
+}
+
+/* Success (2xx) - Green */
+.status-200,
+.status-201,
+.status-204 {
+    --status-primary: #00ff6a;
+    --status-bg-stop: #001205;
+}
+
+/* Redirect (3xx) - Blue/Cyan */
+.status-301,
+.status-302,
+.status-304 {
+    --status-primary: #00eaff;
+    --status-bg-stop: #000c12;
+}
+
+/* Client Error (4xx) - Default Red */
+.status-400,
+.status-401,
+.status-403,
+.status-404 {
+    --status-primary: #ff005d;
+    --status-bg-stop: #12000b;
+}
+
+/* Server Error (5xx) - Orange/Amber */
+.status-500,
+.status-502,
+.status-503,
+.status-504 {
+    --status-primary: #ff5e00;
+    --status-bg-stop: #120400;
+}
+
+
+.status-page-body {
+    margin: 0px;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    position: relative;
+    background: black;
+    /* Fallback */
+}
+
+.status-page-bg {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    height: 100%;
+    width: 100%;
+    margin: 0px;
+    background: radial-gradient(circle, #240015 0%, var(--status-bg-stop) 100%);
+    overflow: hidden;
+    animation: hueRotate 6s ease-in-out 3s infinite;
+}
+
+/* Stylized Status Code Container */
+.status-code-container {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+
+.glitch-text {
+    font-family: Audiowide, sans-serif;
+    font-size: 200px;
+    font-weight: normal;
+    color: transparent;
+    position: relative;
+    display: inline-block;
+
+    /* Outline effect */
+    -webkit-text-stroke: 4px var(--status-primary);
+    text-shadow: 0 0 20px var(--status-primary), 0 0 40px var(--status-primary);
+
+    /* Animation matches static SVG flicker */
+    animation: textFlicker 4s infinite alternate;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    -webkit-text-stroke: 4px var(--status-primary);
+    opacity: 0.8;
+}
+
+.glitch-text::before {
+    animation: glitchLines 2.5s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    transform: translate(-5px, 0);
+    filter: blur(2px);
+}
+
+.glitch-text::after {
+    animation: glitchLines 2s infinite linear alternate;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    transform: translate(5px, 0);
+    filter: blur(2px);
+}
+
+@keyframes textFlicker {
+
+    0%,
+    15%,
+    18%,
+    22%,
+    25%,
+    55%,
+    57%,
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 20px var(--status-primary), 0 0 40px var(--status-primary);
+    }
+
+    16%,
+    17%,
+    23%,
+    24%,
+    56% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+@keyframes glitchLines {
+    0% {
+        transform: translate(3px, 0) skew(0deg);
+    }
+
+    20% {
+        transform: translate(-3px, 0) skew(10deg);
+    }
+
+    40% {
+        transform: translate(3px, 0) skew(-5deg);
+    }
+
+    60% {
+        transform: translate(-3px, 0) skew(5deg);
+    }
+
+    80% {
+        transform: translate(3px, 0) skew(-10deg);
+    }
+
+    100% {
+        transform: translate(-3px, 0) skew(0deg);
+    }
+}
+
+.status-page-container h2 {
+    position: absolute;
+    top: 65%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    text-transform: uppercase;
+    color: #12000a;
+    font-weight: 300;
+    font-family: Audiowide, sans-serif;
+    text-shadow: 0px 0px 4px #12000a;
+    animation: fadeInText 3s ease-in 0.5s forwards, flicker4 5s linear 4s infinite, hueRotate 6s ease-in-out 3s infinite;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    letter-spacing: 4px;
+}
+
+.home-link {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    font-family: Audiowide, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s;
+    z-index: 20;
+}
+
+.home-link:hover {
+    color: var(--status-primary);
+    text-shadow: 0 0 10px var(--status-primary);
+}
+
+
+@keyframes flicker4 {
+
+    0%,
+    30%,
+    32%,
+    36%,
+    42%,
+    85%,
+    96%,
+    100% {
+        color: var(--status-primary);
+        text-shadow: 0px 0px 4px var(--status-primary);
+    }
+
+    31%,
+    37%,
+    41%,
+    86%,
+    95% {
+        color: #12000a;
+        text-shadow: 0px 0px 4px #12000a;
+    }
+}
+
+@keyframes fadeInText {
+    1% {
+        color: #12000a;
+        text-shadow: 0px 0px 4px #12000a;
+    }
+
+    70% {
+        color: var(--status-primary);
+        text-shadow: 0px 0px 14px var(--status-primary);
+    }
+
+    100% {
+        color: var(--status-primary);
+        text-shadow: 0px 0px 4px var(--status-primary);
+    }
+}
+
+@keyframes hueRotate {
+    0% {
+        filter: hue-rotate(0deg);
+    }
+
+    50% {
+        filter: hue-rotate(-20deg);
+    }
+
+    100% {
+        filter: hue-rotate(0deg);
+    }
+}

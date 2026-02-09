@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+@layer base {
+  :root {
+    /* Modern Automotive Theme */
+    --background: 210 20% 98%;
+    /* Soft Cool White */
+    --foreground: 222 47% 11%;
+    /* Slate 900 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 356 85% 55%;
+    /* Vibrant Racing Red */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    /* Slate 100 */
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    /* Slate 500 */
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    /* Slate 200 */
+    --input: 214.3 31.8% 91.4%;
+    --ring: 356 85% 55%;
+
+    --radius: 0.75rem;
+    /* Modern rounded corners */
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(356 85% 55%), hsl(340 75% 45%));
+    /* Red Gradient */
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 11%), hsl(217 33% 17%));
+    /* Dark Slate Gradient */
+    --gradient-accent: linear-gradient(135deg, hsl(210 40% 96%), hsl(214 32% 91%));
+    /* Metallic Silver */
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    /* Slate 950 */
+    --foreground: 210 40% 98%;
+    /* Slate 50 */
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 356 85% 55%;
+    /* Same Red */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    /* Slate 800 */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    /* Slate 400 */
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 356 85% 55%;
+
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 356 85% 55%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: 217.2 32.6% 17.5%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217.2 32.6% 17.5%;
+    --sidebar-ring: 356 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+
+  /* Getir benzeri özel sınıflar */
+  .bg-gradient-getir {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-getir-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-getir-accent {
+    background: var(--gradient-accent);
+  }
+
+  .text-getir-primary {
+    color: hsl(var(--primary));
+  }
+
+  .text-getir-accent {
+    color: hsl(var(--accent));
+  }
+
+  .border-getir-primary {
+    border-color: hsl(var(--primary));
+  }
+
+  .border-getir-accent {
+    border-color: hsl(var(--accent));
+  }
+
+  .hover\:bg-getir-primary:hover {
+    background-color: hsl(var(--primary));
+  }
+
+  .hover\:text-getir-primary:hover {
+    color: hsl(var(--primary));
+  }
+
+  .hover\:bg-getir-accent:hover {
+    background-color: hsl(var(--accent));
+  }
+
+  .hover\:text-getir-accent:hover {
+    color: hsl(var(--accent));
+  }
+
+  /* Mor tonları için ek sınıflar */
+  .bg-purple-light {
+    background: linear-gradient(135deg, hsl(260 20% 95%), hsl(260 25% 90%));
+  }
+
+  .bg-purple-medium {
+    background: linear-gradient(135deg, hsl(260 30% 85%), hsl(260 35% 80%));
+  }
+
+  .bg-purple-dark {
+    background: linear-gradient(135deg, hsl(260 40% 75%), hsl(260 45% 70%));
+  }
+
+  .text-purple-dark {
+    color: hsl(260 50% 25%);
+  }
+
+  .border-purple-light {
+    border-color: hsl(260 20% 85%);
+  }
+}
